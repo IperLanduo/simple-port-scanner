@@ -4,9 +4,10 @@ import concurrent.futures
 from datetime import datetime
 import sys
 
-def get_banner(s): #嘗試抓取服務的 Banner (服務橫幅)
+def get_banner(s): #嘗試抓取服務的服務橫幅
     try:
-        # 接收最多 1024 bytes 的資料，並設定極短的 timeout 避免卡住
+        
+        # 接收最多 1024 bytes 的資料，並設定 timeout 避免卡住
         s.settimeout(1.0)
         return s.recv(1024).decode('utf-8', errors='ignore').strip()
     except:
@@ -20,7 +21,7 @@ def scan_port(ip, port): #單一通訊埠掃描與 Banner 抓取邏輯
         result = s.connect_ex((ip, port))
         if result == 0:
             banner = get_banner(s)
-            if banner: #把換行符號拿掉避免印出來版面亂掉
+            if banner: #避免印出來版面亂掉
                 banner_clean = banner.replace('\n', ' ').replace('\r', '')
                 print(f"[+] Port {port:5} 開啟 (Open) | 服務: {banner_clean[:40]}")
             else:
